@@ -1,0 +1,60 @@
+# Stage 1: Conservative Foundation Updates (Low Risk)
+# Keep all LangChain ecosystem at current versions
+chroma-hnswlib==0.7.3
+chromadb==0.3.29
+langchain==0.1.9
+langchain-community==0.0.24
+langchain-core==0.1.35
+langchain-openai==0.0.8
+langchain-text-splitters==0.0.1
+langchainhub==0.1.14
+langsmith==0.1.26
+pydantic==1.10.14
+
+# Conservative updates for packages that work with Pydantic v1
+streamlit==1.40.0  # More conservative than 1.48
+openai==1.54.0     # Compatible with Pydantic v1
+huggingface-hub==0.24.7
+numpy==1.26.4
+pandas==2.2.3
+pillow==11.0.0
+python-dotenv==1.0.1
+PyYAML==6.0.2
+requests==2.32.3
+rich==13.8.1
+tiktoken==0.7.0    # More conservative
+tqdm==4.66.5
+
+# Keep problematic packages at current versions
+langdetect==1.0.9
+opencv-python==4.9.0.80
+pdf2image==1.17.0
+pdfminer.six==20221105
+pdfplumber==0.10.4
+pikepdf==8.13.0
+pillow_heif==0.15.0
+pyarrow==15.0.0
+pypdf==4.0.2
+pypdf2==3.0.1
+pypdfium2==4.27.0
+pytesseract==0.3.10
+rank-bm25
+regex
+safetensors==0.4.2
+scikit-learn==1.4.1.post1
+scipy==1.12.0
+sentence-transformers==2.4.0
+SQLAlchemy==2.0.27
+sympy==1.12
+tokenizers==0.15.2
+toml
+torch==2.2.1
+torchvision==0.17.1
+transformers==4.38.2
+unstructured==0.11.8  # Last version compatible with old ecosystem
+unstructured-client==0.18.0
+unstructured-inference==0.7.23
+unstructured.pytesseract==0.3.12
+watchdog
+watchfiles
+wikipedia

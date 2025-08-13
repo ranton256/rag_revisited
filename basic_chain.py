@@ -20,7 +20,10 @@ def get_model(repo_id=ZEPHYR_ID, **kwargs):
         huggingfacehub_api_token = kwargs.get("HUGGINGFACEHUB_API_TOKEN", None)
         if not huggingfacehub_api_token:
             huggingfacehub_api_token = os.environ.get("HUGGINGFACEHUB_API_TOKEN", None)
-        os.environ["HF_TOKEN"] = huggingfacehub_api_token
+        if huggingfacehub_api_token:
+            os.environ["HF_TOKEN"] = huggingfacehub_api_token
+        else:
+            raise ValueError("HUGGINGFACEHUB_API_TOKEN environment variable is required for HuggingFace models")
 
         llm = HuggingFaceHub(
             repo_id=repo_id,
@@ -50,7 +53,9 @@ def main():
     load_dotenv()
 
     prompt = ChatPromptTemplate.from_template("Tell me the most noteworthy books by the author {author}")
-    chain = basic_chain(prompt=prompt) | StrOutputParser()
+    # Use ChatGPT instead of HuggingFace to test basic functionality  
+    model = get_model("ChatGPT")
+    chain = basic_chain(model=model, prompt=prompt) | StrOutputParser()
 
     results = chain.invoke({"author": "William Faulkner"})
     print(results)
