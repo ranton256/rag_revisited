@@ -1,0 +1,18 @@
+# Testing Dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+pytest-asyncio>=0.21.0
+pytest-benchmark>=4.0.0
+
+# RAG evaluation metrics
+datasets>=2.14.0
+evaluate>=0.4.0
+
+# Data validation and property testing  
+hypothesis>=6.80.0
+
+# Test utilities
+freezegun>=1.2.0  # Time mocking
+responses>=0.23.0  # HTTP mocking
+factory-boy>=3.3.0  # Test data factories

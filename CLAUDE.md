@@ -25,6 +25,21 @@ For Streamlit, also create `.streamlit/secrets.toml` with the same keys.
 
 ## Common Commands
 
+### Testing
+```bash
+# Run all unit tests
+pytest tests/unit/ -v
+
+# Run tests with coverage
+pytest tests/unit/ --cov=. --cov-report=html
+
+# Run specific test module
+pytest tests/unit/test_document_processing.py -v
+
+# Install test dependencies
+pip install -r requirements-test.txt
+```
+
 ### Running Individual Components
 Most Python files have a `main()` function and can be executed directly:
 - `python basic_chain.py` - Test basic LangChain setup
