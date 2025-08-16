@@ -1,9 +1,14 @@
 
 # LangChain and Streamlit RAG
 
-## Demo App on Community Cloud
+## Copyright and Attribution
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://st-lc-rag.streamlit.app/)
+This project contains code from multiple contributors under the Apache 2.0 license:
+
+- **Original codebase (through commit 83d1504, April 2024)**: Copyright 2024 Snowflake Inc.
+- **Recent improvements and testing framework (2025)**: Copyright 2025 Richard Anton
+
+All code is licensed under the Apache License, Version 2.0 (see LICENSE file).
 
 
 ## Quickstart
