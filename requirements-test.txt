@@ -16,3 +16,4 @@ hypothesis>=6.80.0
 freezegun>=1.2.0  # Time mocking
 responses>=0.23.0  # HTTP mocking
 factory-boy>=3.3.0  # Test data factories
+scikit-learn>=1.0.0  # For semantic similarity calculations in tests

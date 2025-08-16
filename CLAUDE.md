@@ -38,6 +38,9 @@ pytest tests/unit/test_document_processing.py -v
 
 # Install test dependencies
 pip install -r requirements-test.txt
+
+# Run integration tests (includes RAG question-answering evaluation)
+pytest tests/integration/ --run-integration -v
 ```
 
 ### Running Individual Components
