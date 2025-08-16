@@ -5,17 +5,35 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 from langchain_community.llms import HuggingFaceHub
 from langchain_community.chat_models.huggingface import ChatHuggingFace
+from langchain_community.llms.ollama import Ollama
 
 from dotenv import load_dotenv
 
 
 MISTRAL_ID = "mistralai/Mistral-7B-Instruct-v0.1"
 ZEPHYR_ID = "HuggingFaceH4/zephyr-7b-beta"
+GEMMA_ID = "gemma3n"
+
+def ollama_model(model_id, temperature=0.1, top_k=50, top_p=0.7, num_predict=1024):
+    llm = Ollama(
+        model=model_id,
+        # You can take out the callback manager to stop printing things to the terminal stdout.
+        # callback_manager=CallbackManager([StreamingStdOutCallbackHandler()])
+    )
+
+    # These parameters are documented for Ollama at
+    # https://github.com/ollama/ollama/blob/main/docs/modelfile.md
+    llm = llm.bind(temperature=temperature, top_k=top_k, top_p=top_p, num_predict=num_predict)
+
+    return llm
 
 
 def get_model(repo_id=ZEPHYR_ID, **kwargs):
     if repo_id == "ChatGPT":
         chat_model = ChatOpenAI(temperature=0, **kwargs)
+    elif str(repo_id).startswith("ollama"):
+        model_name = str(repo_id).split('/')[1]
+        chat_model = ollama_model(model_name)
     else:
         huggingfacehub_api_token = kwargs.get("HUGGINGFACEHUB_API_TOKEN", None)
         if not huggingfacehub_api_token:
@@ -53,8 +71,8 @@ def main():
     load_dotenv()
 
     prompt = ChatPromptTemplate.from_template("Tell me the most noteworthy books by the author {author}")
-    # Use ChatGPT instead of HuggingFace to test basic functionality  
-    model = get_model("ChatGPT")
+    #model = get_model("ChatGPT")
+    model = get_model("ollama/gemma3n")
     chain = basic_chain(model=model, prompt=prompt) | StrOutputParser()
 
     results = chain.invoke({"author": "William Faulkner"})
